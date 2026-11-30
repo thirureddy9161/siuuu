@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infinity Search - Search Everything</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101522;
+ color:white;
+ min-height:100vh;
+ transition:.3s;
+}
+nav{
+ height:70px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:0 6%;
+ border-bottom:1px solid #293348;
+}
+.logo{
+ font-size:25px;
+ font-weight:bold;
+ color:#69d9ff;
+}
+nav button{
+ background:#26334a;
+ color:white;
+ border:0;
+ padding:10px 16px;
+ border-radius:20px;
+ cursor:pointer;
+}
+.container{
+ max-width:850px;
+ margin:110px auto 0;
+ padding:20px;
+ text-align:center;
+}
+h1{
+ font-size:55px;
+ margin-bottom:10px;
+}
+h1 span{color:#69d9ff}
+.subtitle{color:#aab5ca;font-size:17px}
+.searchbox{
+ margin:35px auto 20px;
+ display:flex;
+ background:#202b40;
+ border:1px solid #45516a;
+ border-radius:50px;
+ padding:8px;
+ max-width:750px;
+ box-shadow:0 10px 35px #0005;
+}
+.searchbox input{
+ flex:1;
+ min-width:0;
+ padding:15px;
+ background:transparent;
+ color:white;
+ border:0;
+ outline:0;
+ font-size:17px;
+}
+.searchbox button{
+ background:#69d9ff;
+ color:#101522;
+ border:0;
+ border-radius:40px;
+ padding:14px 24px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.searchbox button:hover{background:#a1eaff}
+.tabs{
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin:25px 0;
+}
+.tab{
+ padding:11px 18px;
+ background:#202b40;
+ border:1px solid #3d4a63;
+ color:white;
+ border-radius:25px;
+ cursor:pointer;
+}
+.tab.active,.tab:hover{
+ background:#69d9ff;
+ color:#101522;
+}
+.engines{
+ margin:25px auto;
+ color:#aab5ca;
+}
+.engines select{
+ background:#202b40;
+ color:white;
+ border:1px solid #45516a;
+ padding:12px;
+ border-radius:10px;
+}
+.quick{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+ max-width:650px;
+ margin:35px auto;
+}
+.card{
+ background:#202b40;
+ border:1px solid #35435b;
+ padding:22px 10px;
+ border-radius:15px;
+ cursor:pointer;
+ transition:.2s;
+}
+.card:hover{
+ transform:translateY(-5px);
+ border-color:#69d9ff;
+}
+.card .emoji{font-size:28px}
+.card p{color:#aab5ca;font-size:13px}
+footer{
+ text-align:center;
+ margin-top:60px;
+ padding:25px;
+ color:#75839b;
+ font-size:13px;
+}
+body.light{
+ background:#f3f6fc;
+ color:#182033;
+}
+body.light nav{border-color:#ddd}
+body.light .subtitle,body.light .engines,
+body.light .card p{color:#555}
+body.light .searchbox,
+body.light .tab,
+body.light .card,
+body.light .engines select{
+ background:white;color:#182033;border-color:#ddd;
+}
+body.light .searchbox input{color:#182033}
+body.light nav button{background:#ddd;color:#182033}
+@media(max-width:600px){
+ .container{margin-top:65px}
+ h1{font-size:39px}
+ .quick{grid-template-columns:repeat(2,1fr)}
+ .searchbox button{padding:12px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="logo">✦ INFINITY SEARCH</div>
+ <button onclick="toggleTheme()">🌙 Theme</button>
+</nav>
+
+<div class="container">
+
+ <h1>Search <span>Everything.</span></h1>
+ <p class="subtitle">
+ Discover the internet. Find answers. Explore the world.
+ </p>
+
+ <div class="searchbox">
+  <input id="query" type="text"
+   placeholder="Search anything you want..."
+   onkeydown="if(event.key==='Enter')search()">
+  <button onclick="search()">Search 🔍</button>
+ </div>
+
+ <div class="tabs">
+  <button class="tab active" onclick="setMode('web',this)">🌐 All</button>
+  <button class="tab" onclick="setMode('images',this)">🖼 Images</button>
+  <button class="tab" onclick="setMode('news',this)">📰 News</button>
+  <button class="tab" onclick="setMode('videos',this)">🎬 Videos</button>
+  <button class="tab" onclick="setMode('maps',this)">📍 Maps</button>
+  <button class="tab" onclick="setMode('shopping',this)">🛒 Shopping</button>
+ </div>
+
+ <div class="engines">
+  Search engine:
+  <select id="engine">
+   <option value="google">Google</option>
+   <option value="bing">Bing</option>
+   <option value="duck">DuckDuckGo</option>
+  </select>
+ </div>
+
+ <h3>Explore popular searches</h3>
+
+ <div class="quick">
+  <div class="card" onclick="quickSearch('Artificial Intelligence')">
+   <div class="emoji">🤖</div>
+   <b>Artificial Intelligence</b>
+   <p>Explore AI technology</p>
+  </div>
+
+  <div class="card" onclick="quickSearch('Latest technology news')">
+   <div class="emoji">💻</div>
+   <b>Technology</b>
+   <p>Discover new technology</p>
+  </div>
+
+  <div class="card" onclick="quickSearch('Latest sports news')">
+   <div class="emoji">🏏</div>
+   <b>Sports</b>
+   <p>Explore sports</p>
+  </div>
+
+  <div class="card" onclick="quickSearch('Space and universe')">
+   <div class="emoji">🚀</div>
+   <b>Space</b>
+   <p>Explore the universe</p>
+  </div>
+
+  <div class="card" onclick="quickSearch('Programming tutorials')">
+   <div class="emoji">👨‍💻</div>
+   <b>Programming</b>
+   <p>Learn coding</p>
+  </div>
+
+  <div class="card" onclick="quickSearch('Educational science')">
+   <div class="emoji">🔬</div>
+   <b>Science</b>
+   <p>Discover science</p>
+  </div>
+ </div>
+
+</div>
+
+<footer>
+ © 2026 Infinity Search | Explore Without Limits
+</footer>
+
+<script>
+let mode="web";
+
+function setMode(value,button){
+ mode=value;
+ document.querySelectorAll(".tab").forEach(b=>{
+  b.classList.remove("active");
+ });
+ button.classList.add("active");
+}
+
+function quickSearch(value){
+ document.getElementById("query").value=value;
+ search();
+}
+
+function search(){
+ const q=document.getElementById("query").value.trim();
+ if(!q){
+  alert("Please enter something to search!");
+  return;
+ }
+
+ const engine=document.getElementById("engine").value;
+ const query=encodeURIComponent(q);
+ let url="";
+
+ if(engine==="google"){
+  let type={
+   web:"",
+   images:"&udm=2",
+   news:"&tbm=nws",
+   videos:"&udm=7",
+   maps:"&tbm=lcl",
+   shopping:"&tbm=shop"
+  };
+  url="https://www.google.com/search?q="+query+type[mode];
+ }
+ else if(engine==="bing"){
+  let type={
+   web:"",
+   images:"&scope=images",
+   news:"&scope=news",
+   videos:"&scope=video",
+   maps:"&scope=maps",
+   shopping:"&scope=shopping"
+  };
+  url="https://www.bing.com/search?q="+query+type[mode];
+ }
+ else{
+  let type={
+   web:"",
+   images:"&iax=images&ia=images",
+   news:"&iar=news&ia=news",
+   videos:"&iax=videos&ia=videos",
+   maps:"&ia=maps",
+   shopping:"&ia=shopping"
+  };
+  url="https://duckduckgo.com/?q="+query+type[mode];
+ }
+
+ window.open(url,"_blank","noopener");
+}
+
+function toggleTheme(){
+ document.body.classList.toggle("light");
+}
+</script>
+
+</body>
+</html>
